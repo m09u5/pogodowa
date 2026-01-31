@@ -5,7 +5,8 @@ import {transformCurrentWeather, transformForecast} from './utils/weatherTransfo
 import HomePage from './Pages/HomePage'
 import CityDetailPage from './Pages/CityDetailPage'
 import FavoritePage from './Pages/FavoritePage'
-import './App.css'
+import './styles/tailwind.css'
+
 
 const CITIES = ['Warszawa', 'Kraków', 'Wrocław', 'Łódź', 'Gdańsk'];
 

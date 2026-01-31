@@ -9,38 +9,40 @@ function WeatherDetails({ miasto }) {
   if (!miasto) return null
 
   const renderTemperature = temp =>
-    `${convertTemperature(temp, unit)}${unitSymbol}`
+    temp !== undefined && temp !== null
+      ? `${convertTemperature(temp, unit)}${unitSymbol}`
+      : '-'
 
   return (
-    <div className="card details-panel">
+    <div className="details-panel">
       <h2>Szczegóły pogody dla {miasto.miasto}</h2>
 
       <div className="details-row">
         <div className="details-item">
           <strong>Temperatura</strong>
-          <div>{renderTemperature(miasto.temperatura)}</div>
+          <div>{renderTemperature(miasto.aktualnaTemperatura)}</div>
         </div>
 
-        <WeatherIcon condition={miasto.pogoda} />
+        <WeatherIcon condition={miasto.aktualnaPogoda} />
 
         <div className="details-item">
           <strong>Warunki</strong>
-          <div>{miasto.pogoda}</div>
+          <div>{miasto.aktualnaPogoda}</div>
         </div>
 
         <div className="details-item">
           <strong>Wiatr</strong>
-          <div>{miasto.wiatr}</div>
+          <div>{miasto.aktualnyWiatr}</div>
         </div>
 
         <div className="details-item">
           <strong>Kierunek wiatru</strong>
-          <div>{miasto.kierunekWiatru}</div>
+          <div>{miasto.aktualnyKierunekWiatru}</div>
         </div>
 
         <div className="details-item">
           <strong>Zachmurzenie</strong>
-          <div>{miasto.zachmurzenie}</div>
+          <div>{miasto.aktualneZachmurzenie}</div>
         </div>
       </div>
 
@@ -53,18 +55,14 @@ function WeatherDetails({ miasto }) {
               <div className="forecast-day" key={dzien.dzien}>
                 <WeatherIcon condition={dzien.pogoda} />
 
-                <div className="details-item">
-                  <strong>{dzien.dzien}</strong>
-                </div>
+                <strong>{dzien.dzien}</strong>
 
                 <div>{renderTemperature(dzien.temperatura)}</div>
 
-                <div className="details-item">
-                  Pogoda: {dzien.pogoda}
-                </div>
+                <div>Pogoda: {dzien.pogoda}</div>
 
                 {dzien.kierunekWiatru && (
-                  <div className="details-item">
+                  <div>
                     Kierunek wiatru: {dzien.kierunekWiatru}
                   </div>
                 )}
@@ -76,5 +74,4 @@ function WeatherDetails({ miasto }) {
     </div>
   )
 }
-
 export default WeatherDetails
